@@ -1,0 +1,22 @@
+name: Sync to ACR
+on: [workflow_dispatch]
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: registry.cn-hangzhou.aliyuncs.com
+          username: ${{ secrets.ALIYUN_USERNAME }}
+          password: ${{ secrets.ALIYUN_PASSWORD }}
+      - name: Pull and push
+        run: |
+          while IFS=' ' read -r src dst || [ -n "$src" ]; do
+            if [ -z "$src" ]; then continue; fi
+            echo "=== $src -> $dst ==="
+            docker pull "$src"
+            docker tag "$src" "registry.cn-hangzhou.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
+            docker push "registry.cn-hangzhou.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
+          done < images.txt
+
