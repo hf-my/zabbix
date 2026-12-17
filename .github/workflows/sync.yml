@@ -7,16 +7,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: docker/login-action@v3
         with:
-          registry: registry.cn-hangzhou.aliyuncs.com
+          registry: crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com
           username: ${{ secrets.ALIYUN_USERNAME }}
           password: ${{ secrets.ALIYUN_PASSWORD }}
       - name: Pull and push
         run: |
           while IFS=' ' read -r src dst || [ -n "$src" ]; do
-            if [ -z "$src" ]; then continue; fi
-            echo "=== $src -> $dst ==="
+            [ -z "$src" ] && continue
             docker pull "$src"
-            docker tag "$src" "registry.cn-hangzhou.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
-            docker push "registry.cn-hangzhou.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
+            docker tag "$src" "crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
+            docker push "crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
           done < images.txt
-
