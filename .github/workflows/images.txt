@@ -1,3 +1,0 @@
-mysql:8.0.36-debian mysql:8.0.36-debian
-zabbix/zabbix-server-mysql:6.0.21-centos zabbix-server-mysql:6.0.21-centos
-zabbix/zabbix-web-nginx-mysql:6.0.21-centos zabbix-web-nginx-mysql:6.0.21-centos
