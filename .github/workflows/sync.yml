@@ -12,9 +12,13 @@ jobs:
           password: ${{ secrets.ALIYUN_PASSWORD }}
       - name: Pull and push
         run: |
-          while IFS=' ' read -r src dst || [ -n "$src" ]; do
-            [ -z "$src" ] && continue
-            docker pull "$src"
-            docker tag "$src" "crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
-            docker push "crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com/${{ secrets.ALIYUN_NAMESPACE }}/$dst"
-          done < images.txt
+          REG=crpi-soco386ivfbha19h.cn-hangzhou.personal.cr.aliyuncs.com/my_zabbix
+          docker pull mysql:8.0.36-debian
+          docker tag mysql:8.0.36-debian $REG/mysql:8.0.36-debian
+          docker push $REG/mysql:8.0.36-debian
+          docker pull zabbix/zabbix-server-mysql:6.0.21-centos
+          docker tag zabbix/zabbix-server-mysql:6.0.21-centos $REG/zabbix-server-mysql:6.0.21-centos
+          docker push $REG/zabbix-server-mysql:6.0.21-centos
+          docker pull zabbix/zabbix-web-nginx-mysql:6.0.21-centos
+          docker tag zabbix/zabbix-web-nginx-mysql:6.0.21-centos $REG/zabbix-web-nginx-mysql:6.0.21-centos
+          docker push $REG/zabbix-web-nginx-mysql:6.0.21-centos
